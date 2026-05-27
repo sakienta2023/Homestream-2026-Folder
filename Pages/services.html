@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: { colors: { brandDark: '#0f172a', brandAccent: '#f97316' } }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Services & Channels | Homestream Plus</title>
+    <style>body { font-family: 'Poppins', sans-serif; }</style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+
+    <header class="sticky top-0 z-50 bg-brandDark/95 backdrop-blur border-b border-slate-800 text-white">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center"><img src="Images/HomestreamPlus01.1.1.png" alt="Homestream Logo" class="h-12 w-auto" onerror="this.src='https://placehold.co/180x50/0f172a/ffffff?text=Homestream+Plus'"/></a>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="hover:text-orange-400 text-slate-300 transition">Home</a>
+          <a href="services.html" class="text-orange-500 font-medium transition">Services</a>
+          <a href="about.html" class="hover:text-orange-400 text-slate-300 transition">About Us</a>
+          <a href="contact.html" class="hover:text-orange-400 text-slate-300 transition">Contact</a>
+        </nav>
+        <button id="menuButton" class="md:hidden text-2xl text-slate-200"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
+
+    <div id="navMenu" class="fixed inset-y-0 right-0 w-80 bg-brandDark text-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 flex flex-col md:hidden">
+      <div class="flex justify-between items-center pb-6 border-b border-slate-800">
+        <span class="font-bold text-orange-500">Navigation</span>
+        <button id="closeButton" class="text-2xl text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="flex flex-col space-y-6 pt-6">
+        <a href="index.html" class="text-slate-300">Home</a>
+        <a href="services.html" class="text-orange-500">Services</a>
+        <a href="about.html" class="text-slate-300">About Us</a>
+        <a href="contact.html" class="text-slate-300">Contact Us</a>
+      </nav>
+    </div>
+
+    <section class="bg-brandDark text-white py-20 text-center relative overflow-hidden">
+      <div class="max-w-3xl mx-auto px-6 space-y-4 relative z-10">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Streaming Architecture Plans</h1>
+        <p class="text-lg text-slate-400 font-light">Zero contracts, clear upfront pricing structures, immediate connection profiles.</p>
+      </div>
+    </section>
+
+    <section class="py-24 max-w-7xl mx-auto px-6 space-y-16">
+      <div class="grid md:grid-cols-3 gap-8 items-stretch">
+        
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 flex flex-col justify-between space-y-8 shadow-sm">
+          <div class="space-y-4">
+            <div class="text-sm font-bold text-slate-400 tracking-wider uppercase">On-The-Go Edition</div>
+            <h3 class="text-2xl font-bold text-slate-900">Individual Tier</h3>
+            <p class="text-sm text-slate-500">Optimized exclusively for single active device footprints like laptops or mobile screens.</p>
+            <div class="w-full h-px bg-slate-100 my-4"></div>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>1 Active Hardware Connection</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Full 10K+ Global Stream Catalog</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>FHD Resolution Matrix Channels</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Mobile Device Optimization profiles</li>
+            </ul>
+          </div>
+          <a href="contact.html" class="w-full text-center py-3.5 rounded-xl border border-slate-300 font-medium hover:bg-slate-50 transition">Select Plan</a>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-orange-500 p-8 flex flex-col justify-between space-y-8 shadow-md relative">
+          <div class="absolute top-0 right-8 transform -translate-y-1/2 bg-orange-500 text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">Most Popular</div>
+          <div class="space-y-4">
+            <div class="text-sm font-bold text-orange-500 tracking-wider uppercase">Residential Hub</div>
+            <h3 class="text-2xl font-bold text-slate-900">Family Tier</h3>
+            <p class="text-sm text-slate-500">Simultaneous multithread streams built directly into your living room environment layout.</p>
+            <div class="w-full h-px bg-slate-100 my-4"></div>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>3 Concurrent Household Screens</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Ultra HD & 4K Compression Optimization</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Dedicated High-Priority Live Sports Hubs</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Parental Access Configuration Blocks</li>
+            </ul>
+          </div>
+          <a href="contact.html" class="w-full text-center py-3.5 rounded-xl bg-orange-500 text-white font-medium hover:bg-orange-600 transition shadow-lg shadow-orange-500/20">Select Plan</a>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-8 flex flex-col justify-between space-y-8 shadow-sm">
+          <div class="space-y-4">
+            <div class="text-sm font-bold text-slate-400 tracking-wider uppercase">Enterprise / Custom</div>
+            <h3 class="text-2xl font-bold text-slate-900">Custom Mix</h3>
+            <p class="text-sm text-slate-500">Pick and choose selective genre packages tailored to specific entertainment spaces.</p>
+            <div class="w-full h-px bg-slate-100 my-4"></div>
+            <ul class="space-y-3 text-sm text-slate-600">
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Flexible Device Limit Infrastructure</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Selective Content Bundles (Sports/News)</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Custom Integration Setups</li>
+              <li><i class="fa-solid fa-check text-orange-500 mr-2"></i>Dedicated Premium Corporate Pipelines</li>
+            </ul>
+          </div>
+          <a href="contact.html" class="w-full text-center py-3.5 rounded-xl border border-slate-300 font-medium hover:bg-slate-50 transition">Contact For Pricing</a>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="bg-brandDark text-slate-400 py-12 text-center text-sm border-t border-slate-800">
+      <p>&copy; 2026 Homestream Plus. All Rights Reserved.</p>
+    </footer>
+
+    <script src="HSJs/hs.script.js"></script>
+  </body>
+</html>

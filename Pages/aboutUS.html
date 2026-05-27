@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: { colors: { brandDark: '#0f172a', brandAccent: '#f97316' } }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <title>About Us | Homestream Plus</title>
+    <style>body { font-family: 'Poppins', sans-serif; }</style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+
+    <header class="sticky top-0 z-50 bg-brandDark/95 backdrop-blur border-b border-slate-800 text-white">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="index.html" class="flex items-center"><img src="Images/HomestreamPlus01.1.1.png" alt="Homestream Logo" class="h-12 w-auto" onerror="this.src='https://placehold.co/180x50/0f172a/ffffff?text=Homestream+Plus'"/></a>
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="hover:text-orange-400 text-slate-300 transition">Home</a>
+          <a href="services.html" class="hover:text-orange-400 text-slate-300 transition">Services</a>
+          <a href="about.html" class="text-orange-500 font-medium transition">About Us</a>
+          <a href="contact.html" class="hover:text-orange-400 text-slate-300 transition">Contact</a>
+        </nav>
+        <button id="menuButton" class="md:hidden text-2xl text-slate-200"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
+
+    <div id="navMenu" class="fixed inset-y-0 right-0 w-80 bg-brandDark text-white z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 flex flex-col md:hidden">
+      <div class="flex justify-between items-center pb-6 border-b border-slate-800">
+        <span class="font-bold text-orange-500">Navigation</span>
+        <button id="closeButton" class="text-2xl text-slate-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="flex flex-col space-y-6 pt-6">
+        <a href="index.html" class="text-slate-300">Home</a>
+        <a href="services.html" class="text-slate-300">Services</a>
+        <a href="about.html" class="text-orange-500">About Us</a>
+        <a href="contact.html" class="text-slate-300">Contact Us</a>
+      </nav>
+    </div>
+
+    <section class="bg-brandDark text-white py-20 text-center relative overflow-hidden">
+      <div class="max-w-3xl mx-auto px-6 space-y-4 relative z-10">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight">Our Mission & Identity</h1>
+        <p class="text-lg text-slate-400 font-light">Pioneering dynamic media entertainment delivery systems across East Africa.</p>
+      </div>
+    </section>
+
+    <section class="py-24 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+      <div class="space-y-6">
+        <h2 class="text-3xl font-bold text-slate-900">Redefining Cable Options Since Inception</h2>
+        <div class="w-12 h-1 bg-orange-500 rounded-full"></div>
+        <p class="text-slate-600 leading-relaxed">
+          Homestream Plus built its initial core platform matrix specifically to address erratic pricing structures and physical wiring overheads common to conventional television entertainment setups in Uganda. 
+        </p>
+        <p class="text-slate-600 leading-relaxed">
+          By deploying optimized content delivery pipeline configurations, we give our user base complete platform freedom over how they interact with live sports modules, globally distributed documentary pipelines, and local news sources.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center space-y-2">
+          <div class="text-3xl font-bold text-orange-500">10K+</div>
+          <div class="text-xs font-semibold uppercase text-slate-500 tracking-wider">Live Streams</div>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center space-y-2">
+          <div class="text-3xl font-bold text-orange-500">99.9%</div>
+          <div class="text-xs font-semibold uppercase text-slate-500 tracking-wider">System Uptime</div>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center space-y-2">
+          <div class="text-3xl font-bold text-orange-500">24/7</div>
+          <div class="text-xs font-semibold uppercase text-slate-500 tracking-wider">Core Support</div>
+        </div>
+        <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm text-center space-y-2">
+          <div class="text-3xl font-bold text-orange-500">0</div>
+          <div class="text-xs font-semibold uppercase text-slate-500 tracking-wider">Hardware Contracts</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-slate-900 text-white text-center">
+      <div class="max-w-4xl mx-auto px-6 space-y-6">
+        <h2 class="text-2xl md:text-3xl font-bold">Experience the Ultimate Cordless TV Revolution</h2>
+        <p class="text-slate-400 max-w-xl mx-auto font-light">Choose a subscription model that fits your digital consumption lifestyle today.</p>
+        <div class="pt-2"><a href="services.html" class="bg-orange-500 text-white px-8 py-3.5 rounded-xl font-medium shadow-lg hover:bg-orange-600 transition">Explore Subscriptions</a></div>
+      </div>
+    </section>
+
+    <footer class="bg-brandDark text-slate-400 py-12 text-center text-sm border-t border-slate-800">
+      <p>&copy; 2026 Homestream Plus. All Rights Reserved.</p>
+    </footer>
+
+    <script src="HSJs/hs.script.js"></script>
+  </body>
+</html>
