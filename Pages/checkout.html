@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Airtel Money Checkout</title>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-6">
+
+  <div class="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl space-y-6">
+    <div class="text-center">
+      <h2 class="text-2xl font-bold text-slate-900">Airtel Money Instant Pay</h2>
+      <p class="text-sm text-slate-500 mt-1">Enter your number to receive an instant PIN prompt.</p>
+    </div>
+
+    <form id="airtel-form" class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+          Airtel Phone Number
+        </label>
+        <div class="relative">
+          <span class="absolute left-4 top-3 text-slate-400 font-medium text-sm">+256</span>
+          <input 
+            type="tel" 
+            id="phone" 
+            required 
+            placeholder="75xxxxxxx" 
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-16 pr-4 py-3 text-sm focus:outline-none focus:border-red-500 focus:bg-white transition"
+          >
+        </div>
+      </div>
+
+      <button 
+        type="submit" 
+        id="pay-btn" 
+        class="w-full bg-red-600 text-white font-medium py-3.5 rounded-xl hover:bg-red-700 transition tracking-wide text-sm flex items-center justify-center gap-2"
+      >
+        Initiate Push Prompt
+      </button>
+    </form>
+
+    <div id="status-message" class="text-sm text-center hidden font-medium"></div>
+  </div>
+
+  <script>
+    document.getElementById('airtel-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const btn = document.getElementById('pay-btn');
+      const status = document.getElementById('status-message');
+      const phoneInput = document.getElementById('phone').value;
+
+      // Clean phone input and format to standard country layout
+      const formattedPhone = '256' + phoneInput.replace(/^0/, '').trim();
+
+      // Show processing feedback
+      btn.disabled = true;
+      btn.innerText = "Sending prompt to phone...";
+      status.classList.add('hidden');
+
+      try {
+        // Send the payload to your SECURE backend route
+        const response = await fetch('/api/pay-airtel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: formattedPhone, amount: 45000 }) 
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          status.className = "text-sm text-center font-medium text-emerald-600 mt-3Block";
+          status.innerText = "✔ Request sent! Please check your handset for the Airtel PIN prompt.";
+        } else {
+          throw new Error(data.error || "Transaction initiation failed.");
+        }
+      } catch (err) {
+        status.className = "text-sm text-center font-medium text-red-500 mt-3Block";
+        status.innerText = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Initiate Push Prompt";
+        status.classList.remove('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
